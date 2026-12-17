@@ -12,7 +12,6 @@ public class Incidencia {
     private boolean abierta;
     private Prioridad urgencia;
 
-
 //CONSTRUCTORES-------------------------------------
     public Incidencia (String descripcion){
         this.descripcion = descripcion;
@@ -30,8 +29,8 @@ public class Incidencia {
         incidenciasAbiertas++;
         this.id=contadorIncidencias;
     }
-//GETTERS Y SETTERS------------------------------------
 
+//GETTERS Y SETTERS------------------------------------
     public int getId() {
         return id;
     }
@@ -55,6 +54,7 @@ public class Incidencia {
     public void setUrgencia(Prioridad urgencia) {
         this.urgencia = urgencia;
     }
+
 //PINTAR EL CONSTRUCTOR------------------------------------
     @Override
     public String toString() {
