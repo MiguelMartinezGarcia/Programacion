@@ -4,7 +4,7 @@ public class Incidencia {
 //ATRIBUTOS--------------------------------------
     private static int contadorIncidencias = 0;
     private static int incidenciasAbiertas = 0;
-    private static String PRIORIDAD_POR_DEFECTO = "MEDIA";
+    private static final Prioridad PRIORIDAD_POR_DEFECTO = Prioridad.MEDIA;
 
 
     private int id= 0;
@@ -16,7 +16,7 @@ public class Incidencia {
     public Incidencia (String descripcion){
         this.descripcion = descripcion;
         this.abierta= true;
-        this.urgencia= Prioridad.valueOf(PRIORIDAD_POR_DEFECTO);
+        this.urgencia=PRIORIDAD_POR_DEFECTO;
         contadorIncidencias++;
         incidenciasAbiertas++;
         this.id=contadorIncidencias;
@@ -56,21 +56,24 @@ public class Incidencia {
     }
 
 //PINTAR EL CONSTRUCTOR------------------------------------
+
+
     @Override
     public String toString() {
-        return "Incidencia:" +
-                "id=" + id +
-                ", descripcion='" + descripcion + '\'' +
-                ", abierta=" + abierta +
-                ", urgencia=" + urgencia;
+        final StringBuffer sb = new StringBuffer("Incidencia{");
+        sb.append("id=").append(id);
+        sb.append(", descripcion='").append(descripcion).append('\'');
+        sb.append(", abierta=").append(abierta);
+        sb.append(", urgencia=").append(urgencia);
+        sb.append('}');
+        return sb.toString();
     }
 
-
-//METODOS------------------------------------------
+    //METODOS------------------------------------------
     public void cerrar(){
-        if (abierta){
-            abierta= false;
+        if (this.abierta){
+            this.abierta= false;
             incidenciasAbiertas--;
-        } else {}
+        }
     }
 }
